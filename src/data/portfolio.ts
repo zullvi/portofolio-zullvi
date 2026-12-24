@@ -206,9 +206,31 @@ export const portfolioByLang: Record<Language, PortfolioData> = {
           "Pencatatan transaksi, cicilan, dan pemantauan jatuh tempo.",
           "Dibangun menggunakan Next.js, Node.js, Express.js, dan Supabase (PostgreSQL).",
         ],
-        image: "/images/project-gadai-light.svg",
+        image: "/images/gadai-2-dashboard.png",
         imageAlt:
-          "Pratinjau Sistem Informasi Monitoring Pegadaian Kendaraan Berbasis Web",
+          "Tampilan Dashboard Monitoring & Early Warning Website Gadai.in",
+        gallery: [
+          {
+            src: "/images/gadai-2-dashboard.png",
+            label: "Dashboard & Early Warning",
+            alt: "Tampilan Dashboard Monitoring & Early Warning Gadai.in",
+          },
+          {
+            src: "/images/gadai-1-landing.jpg",
+            label: "Halaman Utama",
+            alt: "Tampilan Halaman Utama Website Gadai.in",
+          },
+          {
+            src: "/images/gadai-3-pengajuan.png",
+            label: "Pengajuan Masuk",
+            alt: "Tampilan Halaman Pengajuan Masuk Gadai.in",
+          },
+          {
+            src: "/images/gadai-4-transaksi.png",
+            label: "Transaksi Gadai",
+            alt: "Tampilan Halaman Transaksi Gadai Gadai.in",
+          },
+        ],
         demoUrl: "https://www.gadain.my.id/",
         repoUrl: "",
       },
@@ -549,8 +571,30 @@ export const portfolioByLang: Record<Language, PortfolioData> = {
           "Tracks transactions, installments, and upcoming due dates.",
           "Built using Next.js, Node.js, Express.js, and Supabase (PostgreSQL).",
         ],
-        image: "/images/project-gadai-light.svg",
-        imageAlt: "Preview of Vehicle Pawn Monitoring Information System",
+        image: "/images/gadai-2-dashboard.png",
+        imageAlt: "Gadai.in Monitoring Dashboard & Early Warning Preview",
+        gallery: [
+          {
+            src: "/images/gadai-2-dashboard.png",
+            label: "Dashboard & Early Warning",
+            alt: "Gadai.in Monitoring Dashboard & Early Warning",
+          },
+          {
+            src: "/images/gadai-1-landing.jpg",
+            label: "Landing Page",
+            alt: "Gadai.in Landing Page",
+          },
+          {
+            src: "/images/gadai-3-pengajuan.png",
+            label: "Incoming Submissions",
+            alt: "Gadai.in Incoming Submissions Page",
+          },
+          {
+            src: "/images/gadai-4-transaksi.png",
+            label: "Pawn Transactions",
+            alt: "Gadai.in Pawn Transactions Page",
+          },
+        ],
         demoUrl: "https://www.gadain.my.id/",
         repoUrl: "",
       },

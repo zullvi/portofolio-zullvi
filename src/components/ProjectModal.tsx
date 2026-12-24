@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { CheckCircle2, ExternalLink, Info, Target, X } from "lucide-react";
 import { GitHubIcon } from "@/components/ui/BrandIcons";
@@ -13,6 +13,8 @@ interface ProjectModalProps {
 }
 
 export function ProjectModal({ project, labels, onClose }: ProjectModalProps) {
+  const [activeIndex, setActiveIndex] = useState(0);
+
   useEffect(() => {
     if (!project) return;
 
@@ -34,37 +36,67 @@ export function ProjectModal({ project, labels, onClose }: ProjectModalProps) {
 
   if (!project) return null;
 
+  const gallery =
+    project.gallery && project.gallery.length > 0
+      ? project.gallery
+      : [{ src: project.image, label: project.title, alt: project.imageAlt }];
+  const currentShot = gallery[activeIndex] ?? gallery[0];
   const hasLinks = Boolean(project.demoUrl || project.repoUrl);
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/55 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="project-modal-title"
       onClick={onClose}
     >
       <div
-        className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-slate-200 bg-white shadow-[0_24px_64px_rgba(15,23,42,0.18)]"
+        className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-slate-200 bg-white shadow-[0_24px_64px_rgba(15,23,42,0.22)]"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
           aria-label={labels.modalCloseButton}
-          className="absolute right-4 top-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white/90 text-slate-600 shadow-xs transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          className="absolute right-4 top-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-slate-900/80 text-white shadow-xs transition-colors hover:bg-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
 
-        <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-slate-100 bg-slate-50">
-          <Image
-            src={project.image}
-            alt={project.imageAlt}
-            fill
-            sizes="(max-width: 768px) 100vw, 672px"
-            className="object-cover"
-          />
+        {/* High-contrast dark-navy showcase stage */}
+        <div className="bg-gradient-to-br from-[#0B1120] via-[#131C31] to-[#1E293B] p-4 sm:p-6">
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-white/15 bg-white shadow-[0_14px_34px_rgba(0,0,0,0.45)]">
+            <Image
+              src={currentShot.src}
+              alt={currentShot.alt}
+              fill
+              sizes="(max-width: 768px) 100vw, 720px"
+              className="object-contain bg-white"
+            />
+          </div>
+
+          {gallery.length > 1 ? (
+            <div className="mt-4 flex flex-wrap gap-2">
+              {gallery.map((item, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <button
+                    key={item.src}
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                      isActive
+                        ? "bg-blue-600 text-white shadow-xs"
+                        : "border border-white/15 bg-white/10 text-slate-200 hover:bg-white/20"
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
+          ) : null}
         </div>
 
         <div className="p-6 sm:p-8">

@@ -15,6 +15,12 @@ export interface SkillCategory {
   }[];
 }
 
+export interface ProjectGalleryItem {
+  src: string;
+  label: string;
+  alt: string;
+}
+
 export interface ProjectItem {
   id: string;
   index: string;
@@ -27,6 +33,7 @@ export interface ProjectItem {
   highlights: string[];
   image: string;
   imageAlt: string;
+  gallery?: ProjectGalleryItem[];
   demoUrl?: string;
   repoUrl?: string;
 }
