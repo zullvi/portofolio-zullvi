@@ -6,7 +6,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import type { NavItem } from "@/types/portfolio";
 
 interface NavbarProps {
-  initials: string;
+  initials?: string;
   brandName: string;
   fullName: string;
   items: NavItem[];
@@ -57,9 +57,11 @@ export function Navbar({ initials, brandName, fullName, items }: NavbarProps) {
           className="group inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
           aria-label={fullName}
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 font-display text-xs font-bold tracking-wider text-white shadow-xs transition-colors duration-200 group-hover:bg-blue-700">
-            {initials}
-          </span>
+          {initials ? (
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 font-display text-xs font-bold tracking-wider text-white shadow-xs transition-colors duration-200 group-hover:bg-blue-700">
+              {initials}
+            </span>
+          ) : null}
           <span className="font-display text-base font-bold tracking-tight text-blue-600 transition-colors group-hover:text-blue-700">
             {brandName}
           </span>

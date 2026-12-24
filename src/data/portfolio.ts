@@ -5,8 +5,7 @@ export const portfolioByLang: Record<Language, PortfolioData> = {
   id: {
     profile: {
       fullName: "Zullvi Indra Pradana",
-      brandName: "zullvi.pradana",
-      initials: "ZIP",
+      brandName: "zullvi indra pradana",
       greeting: "Halo Semua 👋, Saya",
       role: "Lulusan S1 Teknik Informatika • Universitas Wahid Hasyim",
       heroDescription:
@@ -86,10 +85,10 @@ export const portfolioByLang: Record<Language, PortfolioData> = {
         modalCloseButton: "Tutup",
       },
       education: {
-        eyebrow: "Pendidikan",
-        title: "Riwayat Pendidikan",
+        eyebrow: "Pendidikan & Sertifikasi",
+        title: "Riwayat Pendidikan & Sertifikasi AI",
         description:
-          "Latar belakang akademik di bidang Teknik Informatika, Universitas Wahid Hasyim.",
+          "Latar belakang akademik Teknik Informatika di Universitas Wahid Hasyim serta sertifikasi Artificial Intelligence.",
         programPrefix: "Program Studi",
       },
       experience: {
@@ -256,6 +255,25 @@ export const portfolioByLang: Record<Language, PortfolioData> = {
       },
     ],
 
+    certifications: [
+      {
+        id: "cert-huawei-ai",
+        issuer: "Huawei ICT Academy",
+        badge: "2026",
+        title: "Artificial Intelligence Fundamental",
+        description:
+          "Mempelajari konsep dasar Artificial Intelligence, penerapan AI, serta prinsip teknologi yang mendukung pengembangan solusi berbasis AI.",
+      },
+      {
+        id: "cert-oracle-ai-java",
+        issuer: "Oracle Academy",
+        badge: "Certified",
+        title: "Artificial Intelligence with Machine Learning in Java",
+        description:
+          "Mempelajari konsep dan penerapan Machine Learning menggunakan bahasa pemrograman Java dalam pengembangan solusi kecerdasan buatan.",
+      },
+    ],
+
     experience: [
       {
         id: "exp-bkd-jateng",
@@ -327,8 +345,7 @@ export const portfolioByLang: Record<Language, PortfolioData> = {
   en: {
     profile: {
       fullName: "Zullvi Indra Pradana",
-      brandName: "zullvi.pradana",
-      initials: "ZIP",
+      brandName: "zullvi.indra",
       greeting: "Hello Everyone 👋, I am",
       role: "B.Sc. in Informatics Engineering • Universitas Wahid Hasyim",
       heroDescription:
@@ -409,10 +426,10 @@ export const portfolioByLang: Record<Language, PortfolioData> = {
         modalCloseButton: "Close",
       },
       education: {
-        eyebrow: "Education",
-        title: "Educational Background",
+        eyebrow: "Education & Certifications",
+        title: "Education & AI Certifications",
         description:
-          "Academic background in Informatics Engineering at Universitas Wahid Hasyim.",
+          "Academic background in Informatics Engineering at Universitas Wahid Hasyim along with Artificial Intelligence certifications.",
         programPrefix: "Study Program:",
       },
       experience: {
@@ -577,6 +594,25 @@ export const portfolioByLang: Record<Language, PortfolioData> = {
           "Databases",
           "Analysis & Problem Solving",
         ],
+      },
+    ],
+
+    certifications: [
+      {
+        id: "cert-huawei-ai",
+        issuer: "Huawei ICT Academy",
+        badge: "2026",
+        title: "Artificial Intelligence Fundamental",
+        description:
+          "Studied core Artificial Intelligence concepts, AI applications, and technological principles supporting AI-based solutions.",
+      },
+      {
+        id: "cert-oracle-ai-java",
+        issuer: "Oracle Academy",
+        badge: "Certified",
+        title: "Artificial Intelligence with Machine Learning in Java",
+        description:
+          "Learned Machine Learning concepts and implementation using the Java programming language to build artificial intelligence solutions.",
       },
     ],
 

@@ -1,12 +1,21 @@
-import { Calendar, GraduationCap, MapPin } from "lucide-react";
-import type { EducationItem, PortfolioData } from "@/types/portfolio";
+import { Award, Calendar, GraduationCap, MapPin } from "lucide-react";
+import type {
+  CertificationItem,
+  EducationItem,
+  PortfolioData,
+} from "@/types/portfolio";
 
 interface EducationSectionProps {
   education: EducationItem[];
+  certifications: CertificationItem[];
   labels: PortfolioData["sections"]["education"];
 }
 
-export function EducationSection({ education, labels }: EducationSectionProps) {
+export function EducationSection({
+  education,
+  certifications,
+  labels,
+}: EducationSectionProps) {
   return (
     <section
       id="pendidikan"
@@ -82,6 +91,35 @@ export function EducationSection({ education, labels }: EducationSectionProps) {
               </div>
             </div>
           ))}
+
+          {/* Sertifikasi AI */}
+          {certifications.length > 0 ? (
+            <div className="grid gap-6 md:grid-cols-2">
+              {certifications.map((cert) => (
+                <div
+                  key={cert.id}
+                  className="flex flex-col rounded-3xl border border-slate-200/90 bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-[0_14px_34px_rgba(37,99,235,0.06)]"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                      <Award className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+                      {cert.issuer} • {cert.badge}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-4 font-display text-lg font-bold text-slate-900">
+                    {cert.title}
+                  </h3>
+
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    {cert.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          ) : null}
         </div>
       </div>
     </section>

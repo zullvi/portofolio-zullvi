@@ -35,6 +35,7 @@ function PortfolioContent() {
         />
         <EducationSection
           education={data.education}
+          certifications={data.certifications}
           labels={data.sections.education}
         />
         <ExperienceSection

@@ -42,6 +42,14 @@ export interface EducationItem {
   focusAreas: string[];
 }
 
+export interface CertificationItem {
+  id: string;
+  issuer: string;
+  badge: string;
+  title: string;
+  description: string;
+}
+
 export type ExperienceCategory = "Magang" | "Organisasi" | "Kepanitiaan" | "Internship" | "Organization" | "Committee";
 
 export interface ExperienceItem {
@@ -73,7 +81,7 @@ export interface PortfolioData {
   profile: {
     fullName: string;
     brandName: string;
-    initials: string;
+    initials?: string;
     greeting: string;
     role: string;
     heroDescription: string;
@@ -149,6 +157,7 @@ export interface PortfolioData {
   skills: SkillCategory[];
   projects: ProjectItem[];
   education: EducationItem[];
+  certifications: CertificationItem[];
   experience: ExperienceItem[];
   contacts: ContactChannel[];
   navigation: NavItem[];
