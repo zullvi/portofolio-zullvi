@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { ProjectModal } from "@/components/ProjectModal";
 import type { PortfolioData, ProjectItem } from "@/types/portfolio";
 
@@ -73,15 +73,27 @@ export function ProjectsSection({ projects, labels }: ProjectsSectionProps) {
                   ))}
                 </div>
 
-                <div className="mt-6 border-t border-slate-100 pt-4">
+                <div className="mt-6 flex items-center gap-2.5 border-t border-slate-100 pt-4">
                   <button
                     type="button"
                     onClick={() => setSelectedProjectId(project.id)}
-                    className="inline-flex w-full items-center justify-between rounded-full border border-blue-200 bg-blue-50/70 px-4 py-2.5 text-xs font-semibold text-blue-700 transition-all duration-200 hover:border-blue-600 hover:bg-blue-600 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                    className="inline-flex flex-1 items-center justify-between rounded-full border border-blue-200 bg-blue-50/70 px-4 py-2.5 text-xs font-semibold text-blue-700 transition-all duration-200 hover:border-blue-600 hover:bg-blue-600 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                   >
                     <span>{labels.detailButton}</span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </button>
+
+                  {project.demoUrl ? (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition-all duration-200 hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{labels.modalDemoButton}</span>
+                    </a>
+                  ) : null}
                 </div>
               </div>
             </article>

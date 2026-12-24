@@ -209,7 +209,7 @@ export const portfolioByLang: Record<Language, PortfolioData> = {
         image: "/images/project-gadai-light.svg",
         imageAlt:
           "Pratinjau Sistem Informasi Monitoring Pegadaian Kendaraan Berbasis Web",
-        demoUrl: "",
+        demoUrl: "https://www.gadain.my.id/",
         repoUrl: "",
       },
       {
@@ -551,7 +551,7 @@ export const portfolioByLang: Record<Language, PortfolioData> = {
         ],
         image: "/images/project-gadai-light.svg",
         imageAlt: "Preview of Vehicle Pawn Monitoring Information System",
-        demoUrl: "",
+        demoUrl: "https://www.gadain.my.id/",
         repoUrl: "",
       },
       {
