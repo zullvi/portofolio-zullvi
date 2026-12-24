@@ -1,6 +1,5 @@
 import Image from "next/image";
-import { ArrowRight, GraduationCap, Mail } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
+import { ArrowRight, GraduationCap, Mail, MessageCircle } from "lucide-react";
 import type { PortfolioData } from "@/types/portfolio";
 
 interface HeroSectionProps {
@@ -64,36 +63,27 @@ export function HeroSection({ profile }: HeroSectionProps) {
               </a>
             </div>
 
-            {/* Ikon Media Sosial */}
+            {/* Kontak Cepat */}
             <div className="mt-9 flex items-center gap-4 border-t border-slate-200/80 pt-6">
               <span className="text-xs font-medium uppercase tracking-widest text-slate-400">
-                Terhubung
+                Kontak Cepat
               </span>
               <div className="flex items-center gap-2.5">
-                <a
-                  href={profile.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn Zullvi Indra Pradana"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-                >
-                  <LinkedInIcon className="h-4 w-4" aria-hidden="true" />
-                </a>
-                <a
-                  href={profile.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub Zullvi Indra Pradana"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-                >
-                  <GitHubIcon className="h-4 w-4" aria-hidden="true" />
-                </a>
                 <a
                   href={profile.emailUrl}
                   aria-label="Email Zullvi Indra Pradana"
                   className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                 >
                   <Mail className="h-4 w-4" aria-hidden="true" />
+                </a>
+                <a
+                  href={profile.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp Zullvi Indra Pradana"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -102,7 +92,6 @@ export function HeroSection({ profile }: HeroSectionProps) {
           {/* Kolom Foto Profil Kanan */}
           <div className="lg:col-span-5">
             <div className="relative mx-auto max-w-[360px] lg:ml-auto">
-              {/* Lapisan aksen soft blue di belakang foto */}
               <div
                 className="absolute -right-3 -bottom-3 h-full w-full rounded-[2rem] bg-blue-100/80"
                 aria-hidden="true"
@@ -120,7 +109,6 @@ export function HeroSection({ profile }: HeroSectionProps) {
                   />
                 </div>
 
-                {/* Informasi ringkas pendidikan di bawah foto */}
                 <div className="mt-3 flex items-center gap-3 rounded-xl border border-slate-100 bg-slate-50/90 px-4 py-3">
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
                     <GraduationCap className="h-4 w-4" aria-hidden="true" />

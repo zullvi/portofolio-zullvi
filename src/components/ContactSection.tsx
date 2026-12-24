@@ -1,8 +1,7 @@
 "use client";
 
 import { useState, type ComponentType, type FormEvent, type SVGProps } from "react";
-import { ArrowUpRight, CheckCircle2, Mail, MessageCircle, Send } from "lucide-react";
-import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
+import { ArrowUpRight, CheckCircle2, Mail, MapPin, MessageCircle, Send } from "lucide-react";
 import type { ContactChannel } from "@/types/portfolio";
 
 interface ContactSectionProps {
@@ -15,8 +14,7 @@ const contactIcons: Record<
 > = {
   email: Mail,
   whatsapp: MessageCircle,
-  github: GitHubIcon,
-  linkedin: LinkedInIcon,
+  location: MapPin,
 };
 
 export function ContactSection({ contacts }: ContactSectionProps) {
@@ -26,7 +24,7 @@ export function ContactSection({ contacts }: ContactSectionProps) {
   const [submitted, setSubmitted] = useState(false);
 
   const emailChannel = contacts.find((c) => c.id === "email");
-  const targetEmail = emailChannel?.value ?? "zullvi.indra@email.com";
+  const targetEmail = emailChannel?.value ?? "zullviindra890@gmail.com";
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -56,33 +54,40 @@ export function ContactSection({ contacts }: ContactSectionProps) {
             Mari Terhubung
           </h2>
           <p className="mt-3 text-base leading-relaxed text-slate-600">
-            Terbuka untuk peluang kerja, magang, maupun diskusi profesional. Anda dapat menghubungi saya melalui tautan berikut atau mengirim pesan langsung.
+            Terbuka untuk peluang kerja maupun diskusi profesional. Silakan hubungi melalui kontak berikut atau kirim pesan langsung.
           </p>
         </div>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Kartu Saluran Kontak */}
           <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-            {contacts.map((contact) => {
+            {contacts.map((contact, idx) => {
               const Icon = contactIcons[contact.id];
-              const isExternal = !contact.href.startsWith("mailto:");
+              const isExternal = contact.href.startsWith("http");
+              const isAnchor = contact.href.startsWith("#");
+              const isFullSpan = idx === contacts.length - 1 && contacts.length % 2 === 1;
+
               return (
                 <a
                   key={contact.id}
                   href={contact.href}
                   target={isExternal ? "_blank" : undefined}
                   rel={isExternal ? "noopener noreferrer" : undefined}
-                  className="group flex h-full flex-col justify-between rounded-3xl border border-slate-200/90 bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-[0_14px_34px_rgba(37,99,235,0.06)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                  className={`group flex h-full flex-col justify-between rounded-3xl border border-slate-200/90 bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-[0_14px_34px_rgba(37,99,235,0.06)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                    isFullSpan ? "sm:col-span-2" : ""
+                  }`}
                 >
                   <div>
                     <div className="flex items-center justify-between">
                       <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 transition-colors group-hover:bg-blue-600 group-hover:text-white">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </div>
-                      <ArrowUpRight
-                        className="h-4 w-4 text-slate-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-blue-600"
-                        aria-hidden="true"
-                      />
+                      {!isAnchor ? (
+                        <ArrowUpRight
+                          className="h-4 w-4 text-slate-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-blue-600"
+                          aria-hidden="true"
+                        />
+                      ) : null}
                     </div>
 
                     <h3 className="mt-5 font-display text-lg font-bold text-slate-900">

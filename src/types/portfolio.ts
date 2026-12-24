@@ -1,9 +1,9 @@
 export type SkillCategoryKey =
-  | "programming"
-  | "framework"
+  | "webdev"
   | "database"
-  | "tools"
-  | "general";
+  | "office"
+  | "content"
+  | "softskills";
 
 export interface SkillCategory {
   key: SkillCategoryKey;
@@ -31,44 +31,32 @@ export interface ProjectItem {
   repoUrl?: string;
 }
 
-export interface CredentialPlaceholder {
-  id: string;
-  title: string;
-  issuer: string;
-  year: string;
-  isPlaceholder?: boolean;
-}
-
 export interface EducationItem {
   institution: string;
   program: string;
   degree: string;
+  gpa: string;
   period: string;
   location: string;
   statusNote: string;
   focusAreas: string[];
-  certificates: CredentialPlaceholder[];
-  trainings: CredentialPlaceholder[];
 }
 
-export type ExperienceCategory = "Magang" | "Kerja" | "Organisasi" | "Kepanitiaan";
+export type ExperienceCategory = "Magang" | "Organisasi" | "Kepanitiaan";
 
 export interface ExperienceItem {
   id: string;
   category: ExperienceCategory;
   role: string;
   company: string;
-  period: string;
-  location: string;
+  period?: string;
+  location?: string;
   description: string;
   responsibilities: string[];
-  documentationUrl?: string;
-  documentationNote?: string;
-  isTemplate?: boolean;
 }
 
 export interface ContactChannel {
-  id: "email" | "whatsapp" | "github" | "linkedin";
+  id: "email" | "whatsapp" | "location";
   label: string;
   value: string;
   href: string;
@@ -87,18 +75,14 @@ export interface PortfolioData {
     initials: string;
     greeting: string;
     role: string;
-    availabilityLabel: string;
     heroDescription: string;
     profileImage: string;
     profileImageAlt: string;
     aboutImage: string;
     aboutImageAlt: string;
     educationBadge: string;
-    cvUrl: string;
-    cvFileName: string;
     emailUrl: string;
-    githubUrl: string;
-    linkedinUrl: string;
+    whatsappUrl: string;
   };
   about: {
     eyebrow: string;

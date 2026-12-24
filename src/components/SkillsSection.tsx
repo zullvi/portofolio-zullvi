@@ -1,4 +1,4 @@
-import { Code2, Database, Layers, Users, Wrench } from "lucide-react";
+import { Code2, Database, FileSpreadsheet, Megaphone, Users } from "lucide-react";
 import type { SkillCategory, SkillCategoryKey } from "@/types/portfolio";
 
 interface SkillsSectionProps {
@@ -6,11 +6,11 @@ interface SkillsSectionProps {
 }
 
 const categoryIconMap: Record<SkillCategoryKey, typeof Code2> = {
-  programming: Code2,
-  framework: Layers,
+  webdev: Code2,
   database: Database,
-  tools: Wrench,
-  general: Users,
+  office: FileSpreadsheet,
+  content: Megaphone,
+  softskills: Users,
 };
 
 export function SkillsSection({ skills }: SkillsSectionProps) {
@@ -23,13 +23,13 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
         {/* Header Section */}
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-block rounded-full bg-blue-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-blue-700">
-            Skills &amp; Tools
+            Keahlian
           </span>
           <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-            Keahlian &amp; Perangkat Kerja
+            Kemampuan Teknikal &amp; Personal
           </h2>
           <p className="mt-3 text-base leading-relaxed text-slate-600">
-            Pengelompokan keterampilan teknis dan kemampuan kerja umum yang saya kuasai tanpa menggunakan indikator persentase subjektif.
+            Keterampilan teknis, administrasi perkantoran, konten digital, bahasa, dan soft skills yang mendukung kinerja profesional.
           </p>
         </div>
 
@@ -37,13 +37,13 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {skills.map((category) => {
             const Icon = categoryIconMap[category.key];
-            const isGeneral = category.key === "general";
+            const isFullWidth = category.key === "softskills";
 
             return (
               <div
                 key={category.key}
                 className={`rounded-3xl border border-slate-200/90 bg-white p-6 transition-all duration-200 hover:border-blue-200 hover:shadow-[0_14px_34px_rgba(37,99,235,0.06)] sm:p-7 ${
-                  isGeneral ? "md:col-span-2" : ""
+                  isFullWidth ? "md:col-span-2" : ""
                 }`}
               >
                 <div className="flex items-start justify-between gap-4">
@@ -62,7 +62,7 @@ export function SkillsSection({ skills }: SkillsSectionProps) {
 
                 <div
                   className={`mt-6 grid gap-3 ${
-                    isGeneral ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-2"
+                    isFullWidth ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2"
                   }`}
                 >
                   {category.items.map((skill) => (
