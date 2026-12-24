@@ -38,7 +38,7 @@ export function ProjectsSection({ projects, labels }: ProjectsSectionProps) {
           {projects.map((project) => (
             <article
               key={project.id}
-              className="group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200/90 bg-white transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_18px_40px_rgba(37,99,235,0.08)]"
+              className="group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-[0_8px_24px_rgba(15,23,42,0.03)] transition-all duration-200 hover:-translate-y-1 hover:border-blue-300 hover:shadow-[0_20px_45px_rgba(37,99,235,0.12)]"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-slate-100 bg-slate-50">
                 <Image

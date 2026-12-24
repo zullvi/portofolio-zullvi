@@ -22,7 +22,7 @@ export function SkillsSection({ skills, labels }: SkillsSectionProps) {
   return (
     <section
       id="skills"
-      className="scroll-mt-20 border-t border-slate-100 bg-slate-50/70 py-16 sm:py-20 lg:py-24"
+      className="scroll-mt-20 border-t border-blue-100/70 bg-gradient-to-b from-blue-50/55 via-slate-50/70 to-white py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
