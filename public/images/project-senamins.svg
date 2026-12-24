@@ -1,0 +1,48 @@
+<svg width="960" height="600" viewBox="0 0 960 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sBg" x1="0" y1="0" x2="960" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1221"/>
+      <stop offset="100%" stop-color="#060A13"/>
+    </linearGradient>
+    <radialGradient id="sGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(480 280) rotate(90) scale(340)">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="960" height="600" fill="url(#sBg)"/>
+  <rect width="960" height="600" fill="url(#sGlow)"/>
+
+  <!-- Browser Stage -->
+  <rect x="48" y="42" width="864" height="516" rx="20" fill="#0E1729" stroke="#1E293B" stroke-width="1.5"/>
+  <rect x="48" y="42" width="864" height="48" rx="20" fill="#111C33"/>
+  <text x="84" y="71" fill="#34D399" font-family="system-ui, sans-serif" font-size="14" font-weight="700">SENAMINS</text>
+  <text x="172" y="71" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="12">Game Edukasi Olahraga &amp; Senam Anak</text>
+
+  <!-- Interactive Stage Card -->
+  <rect x="88" y="118" width="784" height="290" rx="20" fill="#0B1221" stroke="#10B981" stroke-opacity="0.35"/>
+  <!-- Stylized Active Character / Motion Arcs -->
+  <circle cx="480" cy="240" r="88" stroke="#10B981" stroke-opacity="0.25" stroke-dasharray="8 8" stroke-width="2"/>
+  <circle cx="480" cy="200" r="24" fill="#34D399"/>
+  <path d="M430 245C452 232 508 232 530 245" stroke="#34D399" stroke-width="10" stroke-linecap="round"/>
+  <path d="M480 236V296" stroke="#34D399" stroke-width="12" stroke-linecap="round"/>
+  <path d="M480 296L450 342" stroke="#34D399" stroke-width="10" stroke-linecap="round"/>
+  <path d="M480 296L514 340" stroke="#34D399" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Play Pill -->
+  <rect x="394" y="346" width="172" height="38" rx="19" fill="#10B981"/>
+  <text x="480" y="370" text-anchor="middle" fill="#04120C" font-family="system-ui, sans-serif" font-size="13" font-weight="700">MULAI GERAKAN</text>
+
+  <!-- Bottom Challenge Cards -->
+  <rect x="88" y="428" width="244" height="96" rx="14" fill="#111C33" stroke="#1E293B"/>
+  <text x="112" y="464" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Pemanasan</text>
+  <rect x="112" y="482" width="120" height="8" rx="4" fill="#10B981" fill-opacity="0.6"/>
+
+  <rect x="358" y="428" width="244" height="96" rx="14" fill="#111C33" stroke="#10B981" stroke-opacity="0.45"/>
+  <text x="382" y="464" fill="#34D399" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Gerak Irama</text>
+  <rect x="382" y="482" width="160" height="8" rx="4" fill="#10B981"/>
+
+  <rect x="628" y="428" width="244" height="96" rx="14" fill="#111C33" stroke="#1E293B"/>
+  <text x="652" y="464" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Kuis Sehat</text>
+  <rect x="652" y="482" width="96" height="8" rx="4" fill="#334155"/>
+</svg>
