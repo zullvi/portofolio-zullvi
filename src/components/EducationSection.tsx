@@ -1,27 +1,27 @@
 import { Calendar, GraduationCap, MapPin } from "lucide-react";
-import type { EducationItem } from "@/types/portfolio";
+import type { EducationItem, PortfolioData } from "@/types/portfolio";
 
 interface EducationSectionProps {
   education: EducationItem[];
+  labels: PortfolioData["sections"]["education"];
 }
 
-export function EducationSection({ education }: EducationSectionProps) {
+export function EducationSection({ education, labels }: EducationSectionProps) {
   return (
     <section
       id="pendidikan"
       className="scroll-mt-20 border-t border-slate-100 bg-slate-50/70 py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Header Section */}
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-block rounded-full bg-blue-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-blue-700">
-            Pendidikan
+            {labels.eyebrow}
           </span>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-            Riwayat Pendidikan
+          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            {labels.title}
           </h2>
           <p className="mt-3 text-base leading-relaxed text-slate-600">
-            Latar belakang akademik di bidang Teknik Informatika, Universitas Wahid Hasyim.
+            {labels.description}
           </p>
         </div>
 
@@ -49,7 +49,7 @@ export function EducationSection({ education }: EducationSectionProps) {
                       {edu.institution}
                     </h3>
                     <p className="mt-1 text-base font-medium text-slate-700">
-                      Program Studi {edu.program}
+                      {labels.programPrefix} {edu.program}
                     </p>
                   </div>
                 </div>

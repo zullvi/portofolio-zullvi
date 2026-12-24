@@ -12,7 +12,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
       id="home"
       className="relative overflow-hidden bg-white bg-soft-grid py-16 sm:py-20 lg:py-24"
     >
-      {/* Aksen soft blue halus di latar belakang */}
+      {/* Aksen soft blue halus */}
       <div
         className="pointer-events-none absolute -top-24 right-0 h-[420px] w-[420px] rounded-full bg-blue-100/70 blur-3xl"
         aria-hidden="true"
@@ -26,29 +26,29 @@ export function HeroSection({ profile }: HeroSectionProps) {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-12">
           {/* Kolom Teks Kiri */}
           <div className="lg:col-span-7">
-            <p className="text-sm font-semibold tracking-wide text-blue-600 sm:text-base">
+            <p className="text-base font-semibold text-blue-600 sm:text-lg">
               {profile.greeting}
             </p>
 
-            <h1 className="mt-2 font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl lg:text-[3.25rem] lg:leading-[1.15]">
+            <h1 className="mt-1.5 font-display text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
               {profile.fullName}
             </h1>
 
-            <p className="mt-3 text-lg font-medium text-slate-700 sm:text-xl">
+            <p className="mt-3 text-lg font-semibold text-slate-600 sm:text-xl">
               {profile.role}
             </p>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-[17px]">
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-500">
               {profile.heroDescription}
             </p>
 
             {/* Tombol Aksi Utama */}
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
                 href="#contact"
-                className="group inline-flex items-center gap-2 rounded-full bg-blue-600 px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(37,99,235,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-[0_12px_24px_rgba(37,99,235,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                className="group inline-flex items-center gap-2 rounded-full bg-blue-600 px-8 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
               >
-                <span>Hubungi Saya</span>
+                <span>{profile.contactCta}</span>
                 <ArrowRight
                   className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
                   aria-hidden="true"
@@ -57,16 +57,16 @@ export function HeroSection({ profile }: HeroSectionProps) {
 
               <a
                 href="#portfolio"
-                className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50/80 px-7 py-3.5 text-sm font-semibold text-blue-700 transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:bg-blue-100/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
+                className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-7 py-3 text-sm font-semibold text-blue-700 transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
               >
-                <span>Lihat Portfolio</span>
+                <span>{profile.portfolioCta}</span>
               </a>
             </div>
 
             {/* Kontak Cepat */}
             <div className="mt-9 flex items-center gap-4 border-t border-slate-200/80 pt-6">
               <span className="text-xs font-medium uppercase tracking-widest text-slate-400">
-                Kontak Cepat
+                {profile.quickContactLabel}
               </span>
               <div className="flex items-center gap-2.5">
                 <a
@@ -115,7 +115,7 @@ export function HeroSection({ profile }: HeroSectionProps) {
                   </div>
                   <div className="min-w-0">
                     <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
-                      Pendidikan
+                      {profile.educationLabel}
                     </p>
                     <p className="truncate text-xs font-semibold text-slate-800">
                       {profile.educationBadge}

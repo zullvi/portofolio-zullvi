@@ -1,8 +1,13 @@
 import { Code2, Database, FileSpreadsheet, Megaphone, Users } from "lucide-react";
-import type { SkillCategory, SkillCategoryKey } from "@/types/portfolio";
+import type {
+  PortfolioData,
+  SkillCategory,
+  SkillCategoryKey,
+} from "@/types/portfolio";
 
 interface SkillsSectionProps {
   skills: SkillCategory[];
+  labels: PortfolioData["sections"]["skills"];
 }
 
 const categoryIconMap: Record<SkillCategoryKey, typeof Code2> = {
@@ -13,27 +18,25 @@ const categoryIconMap: Record<SkillCategoryKey, typeof Code2> = {
   softskills: Users,
 };
 
-export function SkillsSection({ skills }: SkillsSectionProps) {
+export function SkillsSection({ skills, labels }: SkillsSectionProps) {
   return (
     <section
       id="skills"
       className="scroll-mt-20 border-t border-slate-100 bg-slate-50/70 py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Header Section */}
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-block rounded-full bg-blue-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-blue-700">
-            Keahlian
+            {labels.eyebrow}
           </span>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-            Kemampuan Teknikal &amp; Personal
+          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            {labels.title}
           </h2>
           <p className="mt-3 text-base leading-relaxed text-slate-600">
-            Keterampilan teknis, administrasi perkantoran, konten digital, bahasa, dan soft skills yang mendukung kinerja profesional.
+            {labels.description}
           </p>
         </div>
 
-        {/* Grid 5 Kategori */}
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {skills.map((category) => {
             const Icon = categoryIconMap[category.key];

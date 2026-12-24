@@ -1,37 +1,46 @@
 import { Award, Building2, Calendar, MapPin, Users } from "lucide-react";
-import type { ExperienceCategory, ExperienceItem } from "@/types/portfolio";
+import type {
+  ExperienceCategory,
+  ExperienceItem,
+  PortfolioData,
+} from "@/types/portfolio";
 
 interface ExperienceSectionProps {
   experience: ExperienceItem[];
+  labels: PortfolioData["sections"]["experience"];
 }
 
 const categoryIconMap: Record<ExperienceCategory, typeof Building2> = {
   Magang: Building2,
+  Internship: Building2,
   Organisasi: Users,
+  Organization: Users,
   Kepanitiaan: Award,
+  Committee: Award,
 };
 
-export function ExperienceSection({ experience }: ExperienceSectionProps) {
+export function ExperienceSection({
+  experience,
+  labels,
+}: ExperienceSectionProps) {
   return (
     <section
       id="pengalaman"
       className="scroll-mt-20 border-t border-slate-100 bg-white py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Header Section */}
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-block rounded-full bg-blue-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-blue-700">
-            Pengalaman
+            {labels.eyebrow}
           </span>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-            Pengalaman Magang, Organisasi &amp; Kepanitiaan
+          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            {labels.title}
           </h2>
           <p className="mt-3 text-base leading-relaxed text-slate-600">
-            Pengalaman praktik kerja instansi serta keterlibatan aktif dalam kepanitiaan dan organisasi mahasiswa.
+            {labels.description}
           </p>
         </div>
 
-        {/* Timeline Container */}
         <div className="relative mx-auto mt-14 max-w-4xl pl-6 sm:pl-10">
           <div
             className="absolute bottom-2 left-2.5 top-2 w-0.5 bg-blue-100 sm:left-4"

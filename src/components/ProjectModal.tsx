@@ -4,14 +4,15 @@ import { useEffect } from "react";
 import Image from "next/image";
 import { CheckCircle2, ExternalLink, Info, Target, X } from "lucide-react";
 import { GitHubIcon } from "@/components/ui/BrandIcons";
-import type { ProjectItem } from "@/types/portfolio";
+import type { PortfolioData, ProjectItem } from "@/types/portfolio";
 
 interface ProjectModalProps {
   project: ProjectItem | null;
+  labels: PortfolioData["sections"]["portfolio"];
   onClose: () => void;
 }
 
-export function ProjectModal({ project, onClose }: ProjectModalProps) {
+export function ProjectModal({ project, labels, onClose }: ProjectModalProps) {
   useEffect(() => {
     if (!project) return;
 
@@ -47,17 +48,15 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-slate-200 bg-white shadow-[0_24px_64px_rgba(15,23,42,0.18)]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Tombol tutup */}
         <button
           type="button"
           onClick={onClose}
-          aria-label="Tutup detail project"
+          aria-label={labels.modalCloseButton}
           className="absolute right-4 top-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white/90 text-slate-600 shadow-xs transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
 
-        {/* Gambar preview */}
         <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-slate-100 bg-slate-50">
           <Image
             src={project.image}
@@ -68,7 +67,6 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           />
         </div>
 
-        {/* Konten detail */}
         <div className="p-6 sm:p-8">
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="font-mono text-xs font-semibold text-blue-600">
@@ -91,21 +89,19 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             {project.fullDescription}
           </p>
 
-          {/* Tujuan Pembuatan */}
           <div className="mt-6 rounded-2xl border border-blue-100 bg-blue-50/50 p-4 sm:p-5">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-700">
               <Target className="h-4 w-4" aria-hidden="true" />
-              <span>Tujuan Pembuatan</span>
+              <span>{labels.modalPurposeTitle}</span>
             </div>
             <p className="mt-2 text-sm leading-relaxed text-slate-700">
               {project.purpose}
             </p>
           </div>
 
-          {/* Fitur Utama */}
           <div className="mt-6">
             <h4 className="text-xs font-semibold uppercase tracking-widest text-slate-400">
-              Fitur Utama
+              {labels.modalFeaturesTitle}
             </h4>
             <ul className="mt-3 space-y-2.5">
               {project.highlights.map((highlight, idx) => (
@@ -123,10 +119,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </ul>
           </div>
 
-          {/* Teknologi yang Digunakan */}
           <div className="mt-6">
             <h4 className="text-xs font-semibold uppercase tracking-widest text-slate-400">
-              Teknologi yang Digunakan
+              {labels.modalTechTitle}
             </h4>
             <div className="mt-3 flex flex-wrap gap-2">
               {project.technologies.map((tech) => (
@@ -140,7 +135,6 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
           </div>
 
-          {/* Footer Modal & Status Demo */}
           <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5">
             <div className="flex flex-wrap items-center gap-3">
               {project.demoUrl ? (
@@ -151,7 +145,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-blue-700"
                 >
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Lihat Demo</span>
+                  <span>{labels.modalDemoButton}</span>
                 </a>
               ) : null}
               {project.repoUrl ? (
@@ -162,13 +156,13 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
                 >
                   <GitHubIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Repositori</span>
+                  <span>{labels.modalRepoButton}</span>
                 </a>
               ) : null}
               {!hasLinks ? (
                 <span className="inline-flex items-center gap-1.5 text-xs text-slate-500">
                   <Info className="h-3.5 w-3.5 text-blue-500" aria-hidden="true" />
-                  <span>Demo online belum tersedia untuk proyek ini.</span>
+                  <span>{labels.modalNoDemo}</span>
                 </span>
               ) : null}
             </div>
@@ -178,7 +172,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               onClick={onClose}
               className="rounded-full border border-slate-200 bg-white px-5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50"
             >
-              Tutup
+              {labels.modalCloseButton}
             </button>
           </div>
         </div>

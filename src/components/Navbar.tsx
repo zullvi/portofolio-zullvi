@@ -2,15 +2,18 @@
 
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 import type { NavItem } from "@/types/portfolio";
 
 interface NavbarProps {
   initials: string;
+  brandName: string;
   fullName: string;
   items: NavItem[];
 }
 
-export function Navbar({ initials, fullName, items }: NavbarProps) {
+export function Navbar({ initials, brandName, fullName, items }: NavbarProps) {
+  const { lang, setLang } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>("home");
   const [isScrolled, setIsScrolled] = useState(false);
@@ -48,57 +51,91 @@ export function Navbar({ initials, fullName, items }: NavbarProps) {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Logo dengan inisial nama */}
+        {/* Brand mark */}
         <a
           href="#home"
           className="group inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-          aria-label={`Beranda — ${fullName}`}
+          aria-label={fullName}
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 font-display text-xs font-bold tracking-wider text-white shadow-sm transition-colors duration-200 group-hover:bg-blue-700">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 font-display text-xs font-bold tracking-wider text-white shadow-xs transition-colors duration-200 group-hover:bg-blue-700">
             {initials}
           </span>
-          <span className="text-sm font-semibold tracking-tight text-slate-900 transition-colors group-hover:text-blue-600">
-            {fullName}
+          <span className="font-display text-base font-bold tracking-tight text-blue-600 transition-colors group-hover:text-blue-700">
+            {brandName}
           </span>
         </a>
 
-        {/* Navigasi desktop */}
-        <nav aria-label="Navigasi utama" className="hidden items-center gap-1 lg:flex">
-          {items.map((item) => {
-            const isActive = activeId === item.id;
-            return (
-              <a
-                key={item.id}
-                href={item.href}
-                className={`relative rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
-                  isActive
-                    ? "text-blue-600"
-                    : "text-slate-600 hover:bg-blue-50/70 hover:text-blue-600"
-                }`}
-              >
-                {item.label}
-                {isActive ? (
-                  <span
-                    className="absolute inset-x-3 bottom-0.5 h-0.5 rounded-full bg-blue-600"
-                    aria-hidden="true"
-                  />
-                ) : null}
-              </a>
-            );
-          })}
-        </nav>
+        {/* Navigasi desktop + pengalih bahasa */}
+        <div className="flex items-center gap-3">
+          <nav aria-label="Main navigation" className="hidden items-center gap-0.5 lg:flex">
+            {items.map((item) => {
+              const isActive = activeId === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  className={`relative rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                    isActive
+                      ? "text-blue-600"
+                      : "text-slate-700 hover:text-blue-600"
+                  }`}
+                >
+                  {item.label}
+                  {isActive ? (
+                    <span
+                      className="absolute inset-x-3 bottom-0.5 h-0.5 rounded-full bg-blue-600"
+                      aria-hidden="true"
+                    />
+                  ) : null}
+                </a>
+              );
+            })}
+          </nav>
 
-        {/* Tombol menu mobile */}
-        <button
-          type="button"
-          onClick={() => setIsOpen((prev) => !prev)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 lg:hidden"
-          aria-expanded={isOpen}
-          aria-controls="mobile-navigation"
-          aria-label={isOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
-        >
-          {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+          {/* Pengalih bahasa ID | EN seperti referensi */}
+          <div
+            className="inline-flex items-center rounded-full border border-slate-200 bg-white p-0.5 text-xs font-semibold shadow-2xs"
+            role="group"
+            aria-label="Language switcher"
+          >
+            <button
+              type="button"
+              onClick={() => setLang("id")}
+              aria-pressed={lang === "id"}
+              className={`cursor-pointer rounded-full px-2.5 py-1 transition-colors ${
+                lang === "id"
+                  ? "bg-blue-600 text-white"
+                  : "text-slate-500 hover:text-slate-900"
+              }`}
+            >
+              ID
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang("en")}
+              aria-pressed={lang === "en"}
+              className={`cursor-pointer rounded-full px-2.5 py-1 transition-colors ${
+                lang === "en"
+                  ? "bg-blue-600 text-white"
+                  : "text-slate-500 hover:text-slate-900"
+              }`}
+            >
+              EN
+            </button>
+          </div>
+
+          {/* Tombol menu mobile */}
+          <button
+            type="button"
+            onClick={() => setIsOpen((prev) => !prev)}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 lg:hidden"
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+          >
+            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {/* Drawer navigasi mobile */}
@@ -108,7 +145,7 @@ export function Navbar({ initials, fullName, items }: NavbarProps) {
           className="border-t border-slate-200/80 bg-white lg:hidden"
         >
           <nav
-            aria-label="Navigasi seluler"
+            aria-label="Mobile navigation"
             className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 sm:px-6"
           >
             {items.map((item) => {

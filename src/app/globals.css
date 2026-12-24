@@ -19,7 +19,7 @@
   --color-surface: var(--bg-surface);
   --color-accent: var(--accent-blue);
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), var(--font-plus-jakarta), ui-sans-serif, sans-serif;
+  --font-display: var(--font-outfit), var(--font-plus-jakarta), ui-sans-serif, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 

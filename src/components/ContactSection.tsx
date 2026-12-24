@@ -2,10 +2,11 @@
 
 import { useState, type ComponentType, type FormEvent, type SVGProps } from "react";
 import { ArrowUpRight, CheckCircle2, Mail, MapPin, MessageCircle, Send } from "lucide-react";
-import type { ContactChannel } from "@/types/portfolio";
+import type { ContactChannel, PortfolioData } from "@/types/portfolio";
 
 interface ContactSectionProps {
   contacts: ContactChannel[];
+  labels: PortfolioData["sections"]["contact"];
 }
 
 const contactIcons: Record<
@@ -17,7 +18,7 @@ const contactIcons: Record<
   location: MapPin,
 };
 
-export function ContactSection({ contacts }: ContactSectionProps) {
+export function ContactSection({ contacts, labels }: ContactSectionProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -30,9 +31,11 @@ export function ContactSection({ contacts }: ContactSectionProps) {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
 
-    const subject = encodeURIComponent(`Pesan Portfolio dari ${name.trim()}`);
+    const subject = encodeURIComponent(
+      `${labels.mailSubjectPrefix} ${name.trim()}`
+    );
     const body = encodeURIComponent(
-      `Nama: ${name.trim()}\nEmail: ${email.trim()}\n\nPesan:\n${message.trim()}`
+      `${labels.nameLabel}: ${name.trim()}\n${labels.emailLabel}: ${email.trim()}\n\n${labels.messageLabel}:\n${message.trim()}`
     );
 
     setSubmitted(true);
@@ -45,27 +48,26 @@ export function ContactSection({ contacts }: ContactSectionProps) {
       className="scroll-mt-20 border-t border-slate-100 bg-white py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Header Section */}
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-block rounded-full bg-blue-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-blue-700">
-            Kontak
+            {labels.eyebrow}
           </span>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-            Mari Terhubung
+          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            {labels.title}
           </h2>
           <p className="mt-3 text-base leading-relaxed text-slate-600">
-            Terbuka untuk peluang kerja maupun diskusi profesional. Silakan hubungi melalui kontak berikut atau kirim pesan langsung.
+            {labels.description}
           </p>
         </div>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Kartu Saluran Kontak */}
           <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
             {contacts.map((contact, idx) => {
               const Icon = contactIcons[contact.id];
               const isExternal = contact.href.startsWith("http");
               const isAnchor = contact.href.startsWith("#");
-              const isFullSpan = idx === contacts.length - 1 && contacts.length % 2 === 1;
+              const isFullSpan =
+                idx === contacts.length - 1 && contacts.length % 2 === 1;
 
               return (
                 <a
@@ -106,14 +108,11 @@ export function ContactSection({ contacts }: ContactSectionProps) {
             })}
           </div>
 
-          {/* Form Kontak */}
           <div className="rounded-3xl border border-slate-200/90 bg-slate-50/70 p-6 sm:p-8 lg:col-span-5">
             <h3 className="font-display text-xl font-bold text-slate-900">
-              Kirim Pesan Cepat
+              {labels.formTitle}
             </h3>
-            <p className="mt-1 text-sm text-slate-600">
-              Isi formulir berikut untuk membuka aplikasi email dengan pesan yang sudah terisi.
-            </p>
+            <p className="mt-1 text-sm text-slate-600">{labels.formSubtitle}</p>
 
             <form onSubmit={handleSubmit} className="mt-6 space-y-4">
               <div>
@@ -121,7 +120,7 @@ export function ContactSection({ contacts }: ContactSectionProps) {
                   htmlFor="contact-name"
                   className="block text-xs font-semibold text-slate-700"
                 >
-                  Nama Lengkap
+                  {labels.nameLabel}
                 </label>
                 <input
                   id="contact-name"
@@ -132,7 +131,7 @@ export function ContactSection({ contacts }: ContactSectionProps) {
                     setName(e.target.value);
                     setSubmitted(false);
                   }}
-                  placeholder="Masukkan nama Anda"
+                  placeholder={labels.namePlaceholder}
                   className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                 />
               </div>
@@ -142,7 +141,7 @@ export function ContactSection({ contacts }: ContactSectionProps) {
                   htmlFor="contact-email"
                   className="block text-xs font-semibold text-slate-700"
                 >
-                  Email
+                  {labels.emailLabel}
                 </label>
                 <input
                   id="contact-email"
@@ -153,7 +152,7 @@ export function ContactSection({ contacts }: ContactSectionProps) {
                     setEmail(e.target.value);
                     setSubmitted(false);
                   }}
-                  placeholder="nama@perusahaan.com"
+                  placeholder={labels.emailPlaceholder}
                   className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                 />
               </div>
@@ -163,7 +162,7 @@ export function ContactSection({ contacts }: ContactSectionProps) {
                   htmlFor="contact-message"
                   className="block text-xs font-semibold text-slate-700"
                 >
-                  Pesan
+                  {labels.messageLabel}
                 </label>
                 <textarea
                   id="contact-message"
@@ -174,7 +173,7 @@ export function ContactSection({ contacts }: ContactSectionProps) {
                     setMessage(e.target.value);
                     setSubmitted(false);
                   }}
-                  placeholder="Tuliskan keperluan atau pertanyaan Anda..."
+                  placeholder={labels.messagePlaceholder}
                   className="mt-1.5 w-full resize-none rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                 />
               </div>
@@ -184,13 +183,13 @@ export function ContactSection({ contacts }: ContactSectionProps) {
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
-                <span>Kirim Pesan</span>
+                <span>{labels.submitButton}</span>
               </button>
 
               {submitted ? (
                 <p className="flex items-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-2.5 text-xs font-medium text-blue-700">
                   <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Aplikasi email dibuka. Terima kasih telah menghubungi!</span>
+                  <span>{labels.submittedMessage}</span>
                 </p>
               ) : null}
             </form>

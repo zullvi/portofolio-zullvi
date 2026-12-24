@@ -4,14 +4,17 @@ import { useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { ProjectModal } from "@/components/ProjectModal";
-import type { ProjectItem } from "@/types/portfolio";
+import type { PortfolioData, ProjectItem } from "@/types/portfolio";
 
 interface ProjectsSectionProps {
   projects: ProjectItem[];
+  labels: PortfolioData["sections"]["portfolio"];
 }
 
-export function ProjectsSection({ projects }: ProjectsSectionProps) {
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+export function ProjectsSection({ projects, labels }: ProjectsSectionProps) {
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
+  const selectedProject =
+    projects.find((p) => p.id === selectedProjectId) ?? null;
 
   return (
     <section
@@ -19,27 +22,24 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
       className="scroll-mt-20 border-t border-slate-100 bg-white py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Header Section */}
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-block rounded-full bg-blue-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-blue-700">
-            Portfolio
+            {labels.eyebrow}
           </span>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-            Proyek yang Pernah Dikerjakan
+          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            {labels.title}
           </h2>
           <p className="mt-3 text-base leading-relaxed text-slate-600">
-            Beberapa proyek sistem informasi dan aplikasi berbasis web yang saya kerjakan untuk melatih analisis kebutuhan, pengelolaan data, serta penyajian antarmuka yang rapi.
+            {labels.description}
           </p>
         </div>
 
-        {/* Grid Kartu Proyek */}
         <div className="mx-auto mt-12 grid max-w-5xl gap-8 md:grid-cols-2">
           {projects.map((project) => (
             <article
               key={project.id}
               className="group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200/90 bg-white transition-all duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_18px_40px_rgba(37,99,235,0.08)]"
             >
-              {/* Gambar Preview */}
               <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-slate-100 bg-slate-50">
                 <Image
                   src={project.image}
@@ -53,7 +53,6 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                 </span>
               </div>
 
-              {/* Isi Kartu */}
               <div className="flex flex-1 flex-col p-6">
                 <h3 className="font-display text-xl font-bold text-slate-900 transition-colors group-hover:text-blue-600">
                   {project.title}
@@ -63,7 +62,6 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                   {project.shortDescription}
                 </p>
 
-                {/* Teknologi */}
                 <div className="mt-5 flex flex-wrap gap-2">
                   {project.technologies.map((tech) => (
                     <span
@@ -75,14 +73,13 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                   ))}
                 </div>
 
-                {/* Tombol Detail Project */}
                 <div className="mt-6 border-t border-slate-100 pt-4">
                   <button
                     type="button"
-                    onClick={() => setSelectedProject(project)}
+                    onClick={() => setSelectedProjectId(project.id)}
                     className="inline-flex w-full items-center justify-between rounded-full border border-blue-200 bg-blue-50/70 px-4 py-2.5 text-xs font-semibold text-blue-700 transition-all duration-200 hover:border-blue-600 hover:bg-blue-600 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                   >
-                    <span>Detail Project</span>
+                    <span>{labels.detailButton}</span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </div>
@@ -94,7 +91,8 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
 
       <ProjectModal
         project={selectedProject}
-        onClose={() => setSelectedProject(null)}
+        labels={labels}
+        onClose={() => setSelectedProjectId(null)}
       />
     </section>
   );

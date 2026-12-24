@@ -42,7 +42,7 @@ export interface EducationItem {
   focusAreas: string[];
 }
 
-export type ExperienceCategory = "Magang" | "Organisasi" | "Kepanitiaan";
+export type ExperienceCategory = "Magang" | "Organisasi" | "Kepanitiaan" | "Internship" | "Organization" | "Committee";
 
 export interface ExperienceItem {
   id: string;
@@ -72,6 +72,7 @@ export interface NavItem {
 export interface PortfolioData {
   profile: {
     fullName: string;
+    brandName: string;
     initials: string;
     greeting: string;
     role: string;
@@ -80,7 +81,11 @@ export interface PortfolioData {
     profileImageAlt: string;
     aboutImage: string;
     aboutImageAlt: string;
+    educationLabel: string;
     educationBadge: string;
+    quickContactLabel: string;
+    contactCta: string;
+    portfolioCta: string;
     emailUrl: string;
     whatsappUrl: string;
   };
@@ -93,6 +98,53 @@ export interface PortfolioData {
       title: string;
       description: string;
     }[];
+  };
+  sections: {
+    portfolio: {
+      eyebrow: string;
+      title: string;
+      description: string;
+      detailButton: string;
+      modalPurposeTitle: string;
+      modalFeaturesTitle: string;
+      modalTechTitle: string;
+      modalNoDemo: string;
+      modalDemoButton: string;
+      modalRepoButton: string;
+      modalCloseButton: string;
+    };
+    education: {
+      eyebrow: string;
+      title: string;
+      description: string;
+      programPrefix: string;
+    };
+    experience: {
+      eyebrow: string;
+      title: string;
+      description: string;
+    };
+    skills: {
+      eyebrow: string;
+      title: string;
+      description: string;
+    };
+    contact: {
+      eyebrow: string;
+      title: string;
+      description: string;
+      formTitle: string;
+      formSubtitle: string;
+      nameLabel: string;
+      namePlaceholder: string;
+      emailLabel: string;
+      emailPlaceholder: string;
+      messageLabel: string;
+      messagePlaceholder: string;
+      submitButton: string;
+      submittedMessage: string;
+      mailSubjectPrefix: string;
+    };
   };
   skills: SkillCategory[];
   projects: ProjectItem[];
